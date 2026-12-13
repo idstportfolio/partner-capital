@@ -1,24 +1,46 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101d31"><meta name="description" content="Manajemen modal, pembelian ternak, stok, penjualan dan pembagian hasil usaha patungan."><title>PARTNER CAPITAL</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>PARTNER CAPITAL</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">PC</div><div><b>PARTNER CAPITAL</b><small>Business & Investment</small></div></div>
-    <nav id="sideNav"></nav>
-    <div class="side-foot"><span class="dot"></span> Data tersimpan di perangkat ini</div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div><div class="eyebrow">PARTNERSHIP MANAGEMENT</div><h1 id="pageTitle">Dashboard</h1></div><button class="btn btn-ghost" id="backupBtn">⇩ Backup</button></header>
-    <div id="view" class="view"></div>
-    <footer>PARTNER CAPITAL <span>•</span> Kelola usaha dengan transparan</footer>
-  </main>
-</div>
-<div class="modal-wrap" id="modalWrap" hidden><div class="modal"><div class="modal-head"><h2 id="modalTitle">Tambah data</h2><button class="icon-btn" id="modalClose">✕</button></div><form id="modalForm"><div id="modalFields" class="fields"></div><div class="modal-actions"><button type="button" class="btn btn-ghost" id="cancelModal">Batal</button><button class="btn btn-primary" type="submit">Simpan</button></div></form></div></div>
-<input type="file" id="restoreFile" accept="application/json" hidden>
-<div id="toast" class="toast"></div>
-<script src="app.js"></script>
-</body></html>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PC</div>
+        <div><b>PARTNER CAPITAL</b><small>Pengelolaan usaha &amp; kemitraan</small></div>
+      </div>
+      <div class="top-actions">
+        <span id="modeBadge" class="pill">MODE DEMO</span>
+        <button id="adminLogout" class="btn ghost" hidden>Keluar Admin</button>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <div class="user-card">
+        <div class="avatar" id="avatar">A</div>
+        <div><b id="roleName">Admin</b><small id="roleDesc">Pemilik &amp; pengelola</small></div>
+      </div>
+      <nav id="nav">
+        <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav" data-page="members">♧ <span>Struktur Keanggotaan</span></button>
+        <button class="nav" data-page="transactions">⇄ <span>Transaksi</span></button>
+        <button class="nav" data-page="cash">▤ <span>Kas &amp; Bank</span></button>
+        <button class="nav" data-page="investors">♙ <span>Investor &amp; Modal</span></button>
+        <button class="nav" data-page="agreement">▧ <span>Perjanjian</span></button>
+        <button class="nav" data-page="reports">▥ <span>Laporan</span></button>
+        <button class="nav admin-nav" data-page="admin">⚙ <span>Admin</span></button>
+      </nav>
+      <div class="side-note">Data usaha tercatat dalam satu sistem. Mode demo menyimpan data di browser ini.</div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <div id="modalRoot"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

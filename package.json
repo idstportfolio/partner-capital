@@ -2,8 +2,7 @@
   "name": "partner-capital",
   "version": "1.0.0",
   "private": true,
-  "description": "PARTNER CAPITAL - manajemen modal, ternak, transaksi dan bagi hasil usaha patungan",
-  "scripts": {"build": "node build.mjs", "android:init": "cap add android", "android:sync": "npm run build && cap sync android", "android:open": "cap open android"},
-  "dependencies": {"@capacitor/android": "^7.4.3", "@capacitor/core": "^7.4.3"},
-  "devDependencies": {"@capacitor/cli": "^7.4.3"}
+  "description": "PARTNER CAPITAL business and investor management app starter",
+  "scripts": {"start": "npx http-server www -p 8080"},
+  "devDependencies": {"http-server": "^14.1.1"}
 }
