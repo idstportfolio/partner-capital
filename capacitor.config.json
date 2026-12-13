@@ -1,0 +1,6 @@
+{
+  "appId": "com.partnercapital.app",
+  "appName": "PARTNER CAPITAL",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
