@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>PARTNER CAPITAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PC</div>
+        <div><b>PARTNER CAPITAL</b><small>Pengelolaan usaha &amp; kemitraan</small></div>
+      </div>
+      <div class="top-actions">
+        <span id="modeBadge" class="pill" title="Status koneksi database">SUPABASE CLOUD</span>
+        <button id="adminLogout" class="btn ghost" hidden>Keluar Admin</button>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <div class="user-card">
+        <div class="avatar" id="avatar">A</div>
+        <div><b id="roleName">Admin</b><small id="roleDesc">Pemilik &amp; pengelola</small></div>
+      </div>
+      <nav id="nav">
+        <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav" data-page="members">♧ <span>Struktur Keanggotaan</span></button>
+        <button class="nav" data-page="transactions">⇄ <span>Transaksi</span></button>
+        <button class="nav" data-page="cash">▤ <span>Kas &amp; Bank</span></button>
+        <button class="nav" data-page="investors">♙ <span>Investor &amp; Modal</span></button>
+        <button class="nav" data-page="agreement">▧ <span>Perjanjian</span></button>
+        <button class="nav" data-page="reports">▥ <span>Laporan</span></button>
+        <button class="nav admin-nav" data-page="admin">⚙ <span>Admin</span></button>
+      </nav>
+      <div class="side-note">Data usaha disimpan terpusat di Supabase. Perubahan tersinkron melalui database saat Admin login.</div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <div id="modalRoot"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
