@@ -10,10 +10,18 @@ state.data.investors=Array.isArray(state.data.investors)?state.data.investors:[]
 state.data.transactions=Array.isArray(state.data.transactions)?state.data.transactions:[];
 state.data.agreements=Array.isArray(state.data.agreements)?state.data.agreements:[];
 function save(){ /* Data utama tersimpan di Supabase, bukan localStorage. */ }
+function setCloudStatus(label, title){
+  const badge=$('#modeBadge');
+  if(!badge)return;
+  badge.textContent=label;
+  badge.title=title||'Status koneksi database Supabase';
+}
 async function writeAudit(tableName, recordId, action, afterData){
   try { await supabaseClient.from('audit_logs').insert({table_name:tableName,record_id:recordId,action,after_data:afterData,actor_id:(await supabaseClient.auth.getUser()).data.user?.id||null}); } catch(e) { console.warn('Audit log tidak tersimpan:',e); }
 }
 async function loadCloudData(){
+  setCloudStatus('MENYINKRONKAN','Sedang mengambil data dari Supabase');
+  try {
   const [txRes,invRes,memRes,agRes]=await Promise.all([
     supabaseClient.from('transactions').select('*').order('transaction_date',{ascending:true}),
     supabaseClient.from('investors').select('*').order('created_at',{ascending:true}),
@@ -26,6 +34,11 @@ async function loadCloudData(){
   state.data.members=(memRes.data||[]).map(x=>({id:x.id,name:x.name,position:x.position,contact:x.contact||'',status:x.status||'Aktif',notes:x.notes||'',createdAt:x.created_at}));
   state.data.agreements=(agRes.data||[]).map(x=>({id:x.id,number:x.agreement_number||'Belum diberi nomor',date:x.start_date||'',investor:x.investors?.full_name||'',nik1:x.investor_nik||'',addr1:x.investor_address||'',manager:x.manager_name,nik2:x.manager_nik||'',addr2:x.manager_address||'',capital:Number(x.capital_amount||0),duration:x.duration||'',place:x.signing_place||'',pn:x.court_name||''}));
   save();
+  setCloudStatus('SUPABASE ONLINE','Data berhasil dibaca dari database Supabase');
+  } catch(error) {
+    setCloudStatus('DATABASE ERROR','Gagal membaca data Supabase: '+(error?.message||error));
+    throw error;
+  }
 }
 function sum(type){return state.data.transactions.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount),0)}
 function totalCapital(){return sum('capital')+state.data.investors.reduce((a,x)=>a+Number(x.capital||0),0)-state.data.investors.reduce((a,x)=>a+Number(x.capitalRecorded||0),0)}
@@ -89,7 +102,7 @@ function dashboard(){
   <section class="card"><h3 class="section-title">Posisi usaha</h3>
   <p class="sub">${state.role==='admin'?'Ringkasan dihitung otomatis dari modal dan transaksi yang tersimpan.':'Mode tampilan investor.'}</p>
   <div class="notice" style="margin-top:16px">Stok dihitung dari jumlah ekor pada transaksi pembelian dikurangi penjualan. Saldo kas dihitung dari modal masuk + penjualan - pembelian - pengeluaran. Untuk transaksi lama, jumlah ekor dibaca dari keterangan jika formatnya memuat angka dan jenis ternak.</div>
-  <span class="tag">${state.data.transactions.length} transaksi tersimpan di perangkat</span></section></div>`;
+  <span class="tag">${state.data.transactions.length} transaksi tersimpan di Supabase</span></section></div>`;
 }
 function tableRows(limit=100){
   let a=[...state.data.transactions].reverse().slice(0,limit);
